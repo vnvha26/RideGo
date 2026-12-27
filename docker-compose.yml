@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ridego-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ridego
+      POSTGRES_USER: ridego
+      POSTGRES_PASSWORD: ridego_dev_password
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "5433:5432"
+    volumes:
+      - ridego_pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ridego -d ridego"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ridego_pgdata:

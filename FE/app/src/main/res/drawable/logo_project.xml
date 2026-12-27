@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#E6F2ED"
+        android:pathData="M0,0 H108 V108 H0 Z" />
+
+    <!-- Bicycle wheels -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#009688"
+        android:strokeWidth="4"
+        android:pathData="M42,72 A15,15 0,1 1,12 72 A15,15 0,1 1,42 72 Z
+                          M97,72 A15,15 0,1 1,67 72 A15,15 0,1 1,97 72 Z" />
+
+    <!-- Bicycle frame -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#009688"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M27,72 L43,49 L55,72 L27,72
+                          M43,49 L71,49 L55,72
+                          M71,49 L82,72
+                          M43,49 L40,42
+                          M35,42 L49,42
+                          M71,49 L75,39 L83,39" />
+
+    <!-- Pedal crank -->
+    <path
+        android:fillColor="#009688"
+        android:pathData="M55,68 A4,4 0,1 1,55 76 A4,4 0,1 1,55 68 Z" />
+</vector>

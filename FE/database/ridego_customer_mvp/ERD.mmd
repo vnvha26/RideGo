@@ -1,0 +1,10 @@
+erDiagram
+    users ||--o{ bookings : places
+    stations ||--o{ vehicles : stores
+    stations ||--o{ bookings : pickup_and_return
+    vehicle_models ||--o{ vehicles : has_units
+    vehicle_models ||--o{ vehicle_model_images : has_images
+    vehicles ||--o{ bookings : reserved_in
+    bookings ||--o{ payments : has_attempts
+    bookings ||--o{ handover_reports : self_reports
+    bookings ||--o| reviews : receives

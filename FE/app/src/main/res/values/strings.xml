@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">RideGo</string>
+
+    <!-- LoginScreen -->
+    <string name="login_title">Chào mừng trở lại</string>
+    <string name="login_to_rent_vehicle">Đăng nhập để thuê xe</string>
+    <string name="forget_the_password">Quên mật khẩu?</string>
+    <string name="login">Đăng nhập</string>
+    <string name="sign_up">Đăng ký</string>
+    <string name="no_account">Chưa có tài khoản?</string>
+</resources>

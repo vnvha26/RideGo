@@ -1,0 +1,24 @@
+# Bí mật
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+
+# Thư mục sinh ra khi build
+node_modules/
+dist/
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+*.aab
+*.log
+
+# Máy cá nhân
+.idea/
+.DS_Store
+Claude outputs/
+FE_code_con_comment.zip

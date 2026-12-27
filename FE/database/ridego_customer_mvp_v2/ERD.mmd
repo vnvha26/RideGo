@@ -1,0 +1,115 @@
+erDiagram
+    users ||--o{ bookings : places
+    stations ||--o{ vehicles : stores
+    stations ||--o{ bookings : pickup_and_return
+    vehicle_models ||--o{ vehicles : has_units
+    vehicles ||--o{ vehicle_images : has_photos
+    vehicles ||--o{ bookings : reserved_in
+    bookings ||--o{ payments : has_attempts
+    payments ||--o{ payment_events : logs
+    bookings ||--o| handover_reports : self_report
+    bookings ||--o| reviews : receives
+
+    users {
+        uuid id PK
+        varchar email UK "lower(btrim)"
+        varchar phone UK
+        text password_hash
+        varchar full_name
+        varchar account_status "active|locked|deleted"
+        timestamptz email_verified_at
+        timestamptz deleted_at
+    }
+    stations {
+        uuid id PK
+        varchar code UK
+        varchar name
+        text address
+        numeric latitude
+        numeric longitude
+        time open_time
+        time close_time
+        boolean is_active
+    }
+    vehicle_models {
+        uuid id PK
+        varchar brand
+        varchar model_name
+        varchar vehicle_type
+        bigint hourly_rate_vnd
+        bigint daily_rate_vnd
+        boolean is_active
+    }
+    vehicle_images {
+        uuid id PK
+        uuid vehicle_id FK
+        text image_url
+        smallint sort_order
+    }
+    vehicles {
+        uuid id PK
+        uuid model_id FK
+        uuid station_id FK
+        varchar license_plate UK
+        smallint battery_percent
+        varchar availability_status "ready|unavailable|retired"
+    }
+    bookings {
+        uuid id PK
+        varchar booking_code UK
+        uuid customer_id FK
+        uuid vehicle_id FK
+        uuid station_id FK
+        timestamptz start_at
+        timestamptz end_at
+        smallint buffer_minutes
+        timestamptz blocked_until "end_at + buffer"
+        timestamptz actual_pickup_at
+        timestamptz actual_return_at
+        varchar rate_unit
+        int billable_units
+        bigint unit_rate_vnd
+        bigint total_fee_vnd "generated"
+        varchar status
+        timestamptz payment_deadline
+        timestamptz confirmed_at
+        timestamptz cancelled_at
+    }
+    payments {
+        uuid id PK
+        uuid booking_id FK
+        varchar method "vnpay|momo"
+        bigint amount_vnd "= total_fee_vnd"
+        varchar status
+        varchar provider_order_id UK
+        varchar provider_transaction_id UK
+        timestamptz paid_at
+    }
+    payment_events {
+        uuid id PK
+        uuid payment_id FK
+        varchar provider
+        varchar event_type "ipn|return|query"
+        varchar idempotency_key UK
+        boolean signature_valid
+        jsonb payload
+        timestamptz processed_at
+    }
+    handover_reports {
+        uuid id PK
+        uuid booking_id FK "UNIQUE, 1-1"
+        int pickup_odometer_km
+        smallint pickup_fuel_percent
+        text_array pickup_photo_urls
+        timestamptz pickup_reported_at
+        int return_odometer_km
+        smallint return_fuel_percent
+        text_array return_photo_urls
+        timestamptz return_reported_at
+    }
+    reviews {
+        uuid id PK
+        uuid booking_id FK
+        smallint rating
+        varchar comment
+    }
